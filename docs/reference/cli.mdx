@@ -1,0 +1,133 @@
+---
+title: "CLI reference"
+description: "Commands and global options available in the DhruboNote CLI."
+---
+
+## Global syntax
+
+```text
+dhrubonote [--base DIR] [--db-path FILE] [--json] <command>
+```
+
+| Option | Environment variable | Behavior |
+| --- | --- | --- |
+| `--base DIR` | `DHRUBONOTE_BASE` | Use `DIR/app.db`. |
+| `--db-path FILE` | `DHRUBONOTE_DB_PATH` | Use an explicit SQLite file. |
+| `--json` | — | Emit a versioned JSON response or machine-readable JSON error. |
+
+`--db-path` takes precedence over `--base`. Without either option, the CLI uses DhruboNote's platform application-data directory and recognized legacy locations.
+
+The installed command is `dhrubonote` on macOS, Windows, and Settings-installed builds.
+
+## Meeting data source
+
+Meeting commands read DhruboNote's database on this computer. This is the default `--source local` behavior and the only supported source.
+
+<Note>
+  The CLI still parses `auth login|status|logout` commands and a `--source cloud|auto` option (also settable through `DHRUBONOTE_SOURCE`) inherited from the upstream code. DhruboNote has no account or hosted cloud, so those have no service to connect to. Leave the source at `local`.
+</Note>
+
+Managed capture, hold preservation, pilot usage, imports, proposals, and `dhrubonote mcp` all use local data.
+
+## Meeting commands
+
+| Command | Options | Result |
+| --- | --- | --- |
+| `meetings list` | `-q, --query TEXT`, `--series-id ID`, `--folder PATH`, `--limit 1..200`, `--offset NUMBER` | Meetings ordered by the application query layer. Defaults to 20 results. `--folder` includes subfolders and is local only. Each meeting includes `folder_path`, or `null` outside a folder. |
+| `meetings folders` | `-q, --query TEXT`, `--limit 1..200`, `--offset NUMBER` | Local folder paths with `path`, `name`, and `parent_path`, including empty and parent folders. Defaults to 100 results. |
+| `meetings get ID` | — | Metadata, canonical memo, summaries, participants, and action items. |
+| `meetings note ID` | `--kind note\|summary\|all` | The selected note documents. Defaults to `note`. |
+| `meetings transcript ID` | `--limit 1..500`, `--offset NUMBER` | A bounded transcript word page. Defaults to 200 words from offset 0. |
+| `meetings history ID` | `--limit 1..200`, `--offset NUMBER` | A page of meetings from the same recurring series. Defaults to 20 from offset 0. |
+| `meetings export ID` | `--format markdown\|json`, `-o, --output FILE`, `--force` | A complete meeting export, including transcripts. Defaults to Markdown on stdout. Existing files require `--force`. |
+
+Markdown exports include speaker-labeled transcript paragraphs when word-level speaker information is available. Exports without that information retain the flat transcript text. JSON exports can include a `speakers` field with the names used for rendering.
+
+## Proposal commands
+
+These commands insert or inspect staged edits. They do not apply the edit to the meeting. Apply happens in the desktop app.
+
+| Command | Options | Result |
+| --- | --- | --- |
+| `proposals create` | `--meeting ID`, `--kind summary\|memo`, `--target ID`, `--content TEXT` or `--content-file FILE` | Stages a pending replacement. `--target` is required when the meeting has multiple summaries. |
+| `proposals list` | `--meeting ID`, `--status pending\|applied\|declined\|all`, `--limit 1..200`, `--offset NUMBER` | Proposals, newest first. Defaults to pending rows, 20 results. |
+| `proposals show ID` | — | Proposal metadata and a unified diff. |
+| `proposals decline ID` | — | Marks a pending proposal declined. The meeting is unchanged. |
+
+## JSON response contract
+
+Successful `--json` responses contain:
+
+| Field | Meaning |
+| --- | --- |
+| `schema_version` | CLI JSON contract version. Currently `1`. |
+| `command` | Stable command identifier such as `meetings.list`. |
+| `data` | Command result. |
+| `pagination` | Page metadata when the command is paginated. |
+
+Pagination includes `offset`, `limit`, `returned`, optional `total`, and optional `next_offset`.
+
+## Doctor command
+
+```bash
+dhrubonote --json doctor
+```
+
+Checks the resolved database path, read-only access, and required schema without changing data. It exits with status 0 when `ready` is true and status 1 when `ready` is false.
+
+## MCP command
+
+```bash
+dhrubonote mcp
+```
+
+Starts the local MCP server over stdio. Meeting reads are idempotent. Proposal tools stage or decline pending edits without applying them to the meeting.
+
+<Warning>
+  Do not write other output to the server's stdout. Anything else written there corrupts the MCP stdio protocol stream.
+</Warning>
+
+## Help and version
+
+```bash
+dhrubonote --help
+dhrubonote auth --help
+dhrubonote meetings --help
+dhrubonote meetings list --help
+dhrubonote --version
+```
+
+
+### Managed local capture
+
+`dhrubonote meetings capabilities` reports managed-settings, calendar-identity, recording-attachment, capture-completion, hold-inventory (including parentless history and files without database rows), pilot-usage, and conditional-delete support without opening a database.
+
+`dhrubonote meetings delete` permanently removes a completed local meeting, its document history, transcripts, recordings, and derived search index. It requires `--source local`, `--if-export-sha256` (the SHA-256 of the complete JSON export, either as printed to stdout with its final newline or as saved with `--output`), and `--require-transcription-complete`. Close the desktop app first. A changed export or unfinished transcript prevents deletion. An interrupted file removal can be resumed with the same meeting ID and hash.
+
+A version 1 `managed_settings.json` beside the active `app.db` contains a `settings` object. Only supported capture settings are accepted, and secrets are rejected. Managed rows override user changes; malformed policy prevents database startup. `intelligence_disabled: true` disables all model connections, including local models. Transcription credentials remain in the OS credential store.
+
+`meetings initialize-managed` (`dhrubonote --json meetings --source local initialize-managed`) creates or migrates the local database before first desktop launch. An existing `managed_settings.json` that disables intelligence is required; the desktop must be closed. No recording or permission prompt is started.
+
+`meetings hold-list` (`dhrubonote --json meetings --source local hold-list`) enumerates local meeting IDs retained by sessions, child/history rows, capture-recovery markers and encrypted session revisions, including soft-deleted or missing parent rows and identities retained only by recording or legacy meeting files, in ID order. Filesystem traversal stays within the recorder sessions directory, refuses links and fails rather than truncating an oversized or unreadable inventory. Use `--limit 1..200` and `--after ID` for keyset pagination; an empty `data.ids` array ends the inventory. Managed preservation agents can use `--database-only` to page database-owned identities while separately walking and preserving recording files with durable checkpoints. This mode skips filesystem discovery; its pages alone do not establish a complete hold inventory.
+
+`meetings hold-export` (`dhrubonote --json meetings --source local hold-export MEETING_ID`) streams meeting-owned database cells and retained revisions from one read transaction as NDJSON. Each bounded cell frame carries the table, row key, column, SQLite storage type, byte offset, total length, and base64 bytes. Integer and REAL cells use round-trip text; TEXT and BLOB bytes remain exact. The header identifies the meeting and schema and lists `recording_locations` relative to the recorder sessions directory; sequences and the final SHA-256 cover every preceding line including its newline. An absent end frame means an incomplete snapshot. The archive includes tombstoned documents, live transcript deltas, per-session raw capture-recovery memos and related encrypted sync revisions. A parent session row is not required when owned records or meeting files remain. A files-only archive has no database cell frames; its header still identifies every discovered location, including moved copies. It excludes global settings, provider credentials and unrelated meetings. Recording files are preserved separately by the managed agent. With `--database-only`, the archive skips filesystem discovery and sets `recording_files_separate: true` with an empty `recording_locations` array. The agent must complete its separate file inventory and verify each catalogued attachment before treating preservation as complete. This local preservation archive is separate from normal meeting export and must not enter knowledge intake.
+
+`meetings pilot-usage` requires `--json` and `--source local`. Supply `--from-ms` and `--until-ms` as Unix milliseconds for a half-open UTC window of at most 366 days. The command reads capture intervals from the native stop registry's locally persisted measurement ledger. It returns clocks, requested-live and live-at-stop flags, and coverage counts without meeting identifiers, text, titles, invitees, or provider credentials. The ledger is recorded for managed capture with intelligence disabled; it survives deletion of meeting content. Pauses are separate intervals. Older recordings, interrupted persistence, and pending sessions can leave coverage incomplete; inspect `unmeasured_stops`, `invalid_metadata_records`, `pending_sessions`, and `legacy_sessions_without_measurement`. Empty results do not prove no calls occurred. Capture durations and requested-live overlap measure recorder use, not provider billing or successful Teams capture. No report is uploaded automatically.
+
+## Import a recording (local only)
+
+```bash
+dhrubonote --json meetings --source local import ./webinar.mp3 --title "Webinar" --folder "Research" --request-key webinar-2026-10 --wait
+dhrubonote --json meetings import-status JOB_ID
+dhrubonote --json meetings get MEETING_ID
+```
+
+The updated desktop app must be open on the same local database. Import creates a meeting immediately and queues the desktop's Upload audio pipeline, using its current speech-to-text and Intelligence configuration. Provider charges and audio-retention settings apply. Audio may be sent to the configured provider. Only the local source is accepted; this command is not a headless transcription service.
+
+Supported extensions: WAV, MP3, OGG, MP4, M4A, FLAC, WebM, AAC. The file must be nonempty and readable on the machine running the CLI. `--folder` must name an existing folder. `--title` defaults to the filename without extension. Subtitle/transcript files are not supported by this command.
+
+The result contains `meeting_id`, `job_id`, `processing_status`, `summary_status`, and nullable `error`. Processing progresses through `queued`, `importing`, `transcribing`, `summarizing`, then `done` or `failed`. A skipped summary is reported as `skipped_no_model` or `skipped_too_short`; `done` alone does not promise a generated summary. Local `meetings get` also exposes `processing_status` and `recording_import` (null for ordinary meetings).
+
+`--wait` waits for a terminal result. `--timeout SECONDS` defaults to 3600 (range 1–86400). Exit status is 0 for successful submission/completion, 1 for failure, and 2 for a wait timeout. A timeout or interruption of the CLI does not cancel the desktop job. Poll `import-status` to continue observing it. JSON command identifiers are `meetings.import` and `meetings.import_status`.
+
+Reuse `--request-key` only for retries of the same logical import. It returns the original job and meeting, including after failure, rather than starting another paid transcription. A new import needs a new key. The source is copied privately before submission, so moving the original afterwards is safe; the desktop removes this temporary copy after the job finishes. Interrupted running jobs are marked failed when the desktop is available again; completed transcript/meeting data is preserved. Inspect the meeting before explicitly submitting a new import.

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "dhrubonote",
+  "version": "1.3.5",
+  "description": "Search local DhruboNote meetings or connect to Cloud with OAuth.",
+  "author": {
+    "name": "Dhrubo",
+    "email": "gangulydhrubo@gmail.com",
+    "url": "https://github.com/ganguydhrubo/dhrubonote"
+  },
+  "homepage": "https://github.com/ganguydhrubo/dhrubonote/blob/main/docs/agents/overview.mdx",
+  "repository": "https://github.com/ganguydhrubo/dhrubonote/tree/main/agent-plugins/dhrubonote",
+  "license": "MIT",
+  "keywords": ["meetings", "notes", "transcripts", "productivity", "mcp", "oauth"]
+}

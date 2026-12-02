@@ -1,0 +1,90 @@
+---
+title: "Troubleshooting"
+description: "Fix the most common recording, transcription, summary, and calendar problems."
+---
+
+## Audio is missing
+
+Open **Settings → Permissions** and confirm:
+
+- **Microphone** is allowed so DhruboNote can hear you.
+- **System Audio** is allowed so DhruboNote can hear the other people on the call.
+
+If a permission is denied, use **Open** to change it in your operating system's settings, then restart DhruboNote.
+
+On Windows, include the app and operating-system versions if audio works in other apps but not in DhruboNote.
+
+A recording warning identifies an unavailable microphone or system-audio source. Check the device connection and permissions, then use **Retry** to restart the failed source without stopping the recording. DhruboNote keeps capturing the source that still works. Audio missed while a source was unavailable cannot be recovered by retrying.
+
+## The transcript is not live
+
+Open **Settings → Transcription** and check the selected model. **Live** models transcribe during the meeting. **After recording** models wait until you stop.
+
+If transcription fails, confirm the provider is configured, the model supports your spoken languages, and a local provider is running.
+
+## No summary appears
+
+A summary needs an Intelligence model. Open **Settings → Intelligence**, then configure a provider with your own API key or choose a local model.
+
+For LM Studio and Ollama, confirm the local server is running. See [Transcription and AI](/ai-setup).
+
+## Calendar events are missing
+
+Calendar integration uses Apple Calendar on macOS. Open **Calendar** and confirm Apple Calendar is connected and the calendar is enabled, then refresh the calendar list. Also check **Settings → Permissions → Calendar**. See [Connect a calendar](/calendar).
+
+## A recording disappeared
+
+Open **Settings → Meetings** and check **Audio file retention** under **Audio**. DhruboNote can delete audio immediately or after a selected period while keeping the note and transcript.
+
+See [Data, privacy, and retention](/data-and-privacy#choose-how-long-audio-is-kept) for every retention option.
+
+## An imported file does nothing
+
+Audio imports accept WAV, MP3, OGG, MP4, M4A, FLAC, WebM, and AAC. Transcript imports accept SRT and VTT.
+
+For audio, confirm that a Transcription model is selected and that a local provider is running. See [Import audio or a transcript](/import-recordings).
+
+## Meeting-history import shows no apps
+
+DhruboNote lists supported meeting assistants it detects on your computer. Open the source app, restart DhruboNote, and return to **Settings → Imports**.
+
+If you already removed the source app, reinstall it long enough to complete the import or export the transcript as SRT or VTT and [import it into an empty note](/import-recordings#import-a-transcript).
+
+## Chat has no meeting context
+
+Open the meeting before opening Chat and wait for its transcript or summary to finish. The open meeting is added automatically when its content is available. If Chat still answers without it, start a new chat from that meeting and name the meeting in your request. If no Intelligence model is configured, open **Settings → Intelligence**.
+
+See [Chat with your meetings](/chat) for context guidance and example requests.
+
+## An automation did not run
+
+Open **Automations**, select the automation, and check whether it is enabled and what its last run reports. Confirm that:
+
+- The export folder is selected, still exists, and is writable.
+- The meeting finished and produced the summary or action items the automation needs.
+- DhruboNote was open when the meeting ended.
+
+See [Automate meeting follow-up](/automations).
+
+## The app does not open after installation
+
+Confirm that you downloaded the build for your operating system and CPU from [GitHub Releases](https://github.com/ganguydhrubo/dhrubonote/releases/latest).
+
+DhruboNote builds are not code-signed:
+
+- **Windows:** If SmartScreen shows **Windows protected your PC**, select **More info → Run anyway**.
+- **macOS:** The first time, right-click DhruboNote in **Applications** and choose **Open**. If it is still blocked, open **System Settings → Privacy & Security** and select **Open Anyway**.
+
+See [Install the desktop app](/desktop-installation).
+
+## Get more help
+
+Ask in [GitHub Discussions](https://github.com/ganguydhrubo/dhrubonote/discussions) or [open a GitHub issue](https://github.com/ganguydhrubo/dhrubonote/issues).
+
+Include your operating system, DhruboNote version, the exact error, what you expected, and the shortest steps that reproduce the problem. For AI failures, include the selected provider and model.
+
+<Warning>
+  Never include API keys, meeting content, or other private data when reporting a problem.
+</Warning>
+
+For CLI and MCP errors, use the [error reference](/reference/errors).

@@ -1,0 +1,19 @@
+[package]
+name = "api-ticket"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+dhrn-api-auth = { workspace = true }
+dhrn-api-error = { workspace = true }
+dhrn-api-nango = { workspace = true }
+dhrn-github-issues = { workspace = true, features = ["utoipa"] }
+dhrn-linear = { workspace = true }
+dhrn-ticket-interface = { workspace = true, features = ["utoipa"] }
+
+axum = { workspace = true }
+utoipa = { workspace = true }
+
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+thiserror = { workspace = true }

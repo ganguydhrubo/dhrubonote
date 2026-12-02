@@ -1,0 +1,76 @@
+@layer base {
+  :root {
+    --background: 225 33% 98%;
+    --foreground: 230 30% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 230 30% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 230 30% 12%;
+    --primary: 230 52% 24%;
+    --primary-foreground: 40 60% 98%;
+    --secondary: 226 30% 95%;
+    --secondary-foreground: 230 30% 12%;
+    --muted: 226 30% 95%;
+    --muted-foreground: 228 12% 44%;
+    --accent: 226 32% 93%;
+    --accent-foreground: 230 30% 12%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --alert: 0 86% 97%;
+    --alert-foreground: 0 72% 42%;
+    --alert-border: 0 90% 86%;
+    --border: 226 22% 89%;
+    --input: 226 22% 89%;
+    --ring: 230 52% 34%;
+    --app-floating-chrome: 226 32% 94%;
+    --app-floating-panel: 225 33% 98%;
+    --app-floating-border: 226 20% 85%;
+    --chart-1: 230 60% 45%;
+    --chart-2: 41 95% 55%;
+    --chart-3: 190 60% 40%;
+    --chart-4: 265 55% 58%;
+    --chart-5: 12 76% 61%;
+    --radius: 0.5rem;
+    --sidebar-accent: 226 28% 90%;
+    --kbd-shadow-outer: rgba(0, 0, 0, 0.1);
+    --kbd-shadow-inset: rgba(255, 255, 255, 0.8);
+    --kbd-shadow-outer-hover: rgba(0, 0, 0, 0.15);
+  }
+
+  .dark {
+    --background: 231 26% 9%;
+    --foreground: 40 40% 96%;
+    --card: 231 24% 13%;
+    --card-foreground: 40 40% 96%;
+    --popover: 231 24% 13%;
+    --popover-foreground: 40 40% 96%;
+    --primary: 231 24% 15%;
+    --primary-foreground: 40 40% 96%;
+    --secondary: 230 18% 18%;
+    --secondary-foreground: 40 40% 96%;
+    --muted: 230 18% 18%;
+    --muted-foreground: 228 12% 62%;
+    --accent: 230 18% 22%;
+    --accent-foreground: 40 40% 96%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --alert: 0 50% 14%;
+    --alert-foreground: 0 86% 72%;
+    --alert-border: 0 45% 24%;
+    --border: 230 16% 25%;
+    --input: 230 16% 25%;
+    --ring: 42 95% 64%;
+    --app-floating-chrome: 230 20% 18%;
+    --app-floating-panel: 231 24% 12%;
+    --app-floating-border: 230 16% 30%;
+    --chart-1: 228 80% 66%;
+    --chart-2: 42 95% 60%;
+    --chart-3: 180 55% 50%;
+    --chart-4: 270 65% 68%;
+    --chart-5: 340 75% 62%;
+    --sidebar-accent: 230 18% 20%;
+    --kbd-shadow-outer: rgba(0, 0, 0, 0.35);
+    --kbd-shadow-inset: rgba(255, 255, 255, 0.08);
+    --kbd-shadow-outer-hover: rgba(0, 0, 0, 0.5);
+  }
+}

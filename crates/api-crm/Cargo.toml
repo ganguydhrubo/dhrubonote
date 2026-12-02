@@ -1,0 +1,19 @@
+[package]
+name = "api-crm"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+dhrn-api-auth = { workspace = true }
+dhrn-api-error = { workspace = true }
+dhrn-api-nango = { workspace = true }
+dhrn-nango = { workspace = true }
+
+axum = { workspace = true }
+futures-util = { workspace = true }
+utoipa = { workspace = true }
+
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+urlencoding = { workspace = true }

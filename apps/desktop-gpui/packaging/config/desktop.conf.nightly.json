@@ -1,0 +1,32 @@
+{
+  "productName": "DhruboNote Nightly",
+  "mainBinaryName": "dhrubonote-nightly",
+  "identifier": "com.dhrubo.dhrubonote.nightly",
+  "deepLink": {
+    "schemes": ["dhrubonote-nightly"]
+  },
+  "updater": {
+    "active": true,
+    "endpoints": [
+      "https://github.com/ganguydhrubo/dhrubonote/releases/latest/download/latest.json"
+    ]
+  },
+  "bundle": {
+    "icon": [
+      "icons/staging/32x32.png",
+      "icons/staging/128x128.png",
+      "icons/staging/128x128@2x.png",
+      "icons/staging/icon.icns",
+      "icons/staging/icon.ico"
+    ],
+    "macOS": {
+      "files": {
+        "Resources/mlx-swift_Cmlx.bundle/default.metallib": "resources/mlx.metallib",
+        "Resources/AppIcon.icns": "resources/staging/AppIcon.icns"
+      },
+      "dmg": {
+        "background": "assets/dmg-background-staging.png"
+      }
+    }
+  }
+}

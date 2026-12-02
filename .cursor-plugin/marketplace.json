@@ -1,0 +1,21 @@
+{
+  "name": "ganguydhrubo",
+  "owner": {
+    "name": "Dhrubo",
+    "email": "gangulydhrubo@gmail.com"
+  },
+  "metadata": {
+    "description": "Official plugins from Dhrubo",
+    "version": "1.3.5"
+  },
+  "plugins": [
+    {
+      "name": "dhrubonote",
+      "source": "./agent-plugins/dhrubonote",
+      "description": "Search local DhruboNote meetings or connect to Cloud with OAuth.",
+      "version": "1.3.5",
+      "category": "Productivity",
+      "tags": ["meetings", "notes", "transcripts", "mcp", "oauth"]
+    }
+  ]
+}

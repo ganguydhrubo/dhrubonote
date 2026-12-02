@@ -1,0 +1,31 @@
+---
+title: "Import Zoom meetings"
+description: "Bring Zoom recordings and transcripts into DhruboNote with file import."
+---
+
+DhruboNote does not connect to your Zoom account. To bring a Zoom meeting into DhruboNote, download its recording or transcript from Zoom and import the file into a note. Everything stays on your computer except the audio you choose to send to your own transcription provider.
+
+## Import a Zoom transcript
+
+1. In Zoom, open the cloud recording and download its transcript as a `.vtt` file. Local recordings with Zoom's transcription feature can also produce a VTT file.
+2. In DhruboNote, create an empty note.
+3. Upload the `.vtt` file. DhruboNote turns it into the note's transcript.
+4. Generate a summary with your selected Intelligence model.
+
+See [Import a transcript](/import-recordings#import-a-transcript).
+
+## Import a Zoom recording
+
+1. Download the meeting audio (`.m4a`) or video (`.mp4`) from Zoom, or find the local recording folder on your computer.
+2. In DhruboNote, create an empty note and upload the file.
+3. DhruboNote transcribes it with your selected Transcription model, then you can summarize it.
+
+Confirm a Transcription model is selected first. See [Import audio or a transcript](/import-recordings).
+
+## Troubleshooting
+
+**The import does nothing:** Check that the file is a supported format (WAV, MP3, OGG, MP4, M4A, FLAC, WebM, AAC, SRT, or VTT) and that a Transcription model is selected for audio. See [Troubleshooting](/troubleshooting#an-imported-file-does-nothing).
+
+**Zoom has no transcript:** Zoom only creates transcripts when your plan and meeting settings allow it. Import the recording instead and let DhruboNote transcribe it.
+
+For other problems, ask in [GitHub Discussions](https://github.com/ganguydhrubo/dhrubonote/discussions) or [open an issue](https://github.com/ganguydhrubo/dhrubonote/issues). Include your DhruboNote version, operating system, the step that failed, and the error message.

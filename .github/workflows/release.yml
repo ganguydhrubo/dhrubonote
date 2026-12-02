@@ -1,0 +1,311 @@
+name: Release
+
+# Push a tag like `v1.0.0` (matching release-version.json and a changelog entry) to build the
+# Windows installer and macOS disk images, sign the update packages, and publish a GitHub Release.
+
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to build without publishing (e.g. 1.0.0)"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  RELEASE_CHANNEL: stable
+  APP_BINARY: dhrubonote
+
+jobs:
+  prepare:
+    name: Check version and release notes
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      publish: ${{ steps.version.outputs.publish }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: version
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+          REF_NAME: ${{ github.ref_name }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          if [[ "$EVENT" == "push" ]]; then
+            VERSION="${REF_NAME#v}"
+            PUBLISH=true
+          else
+            VERSION="$INPUT_VERSION"
+            PUBLISH=false
+          fi
+          if [[ ! "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Version must look like 1.2.3, got '$VERSION'"
+            exit 1
+          fi
+          DECLARED=$(python3 -c 'import json;print(json.load(open("release-version.json"))["version"])')
+          if [[ "$DECLARED" != "$VERSION" ]]; then
+            echo "::error::release-version.json says $DECLARED but the release is $VERSION"
+            exit 1
+          fi
+          if [[ ! -f "packages/changelog/content/desktop/$VERSION.md" ]]; then
+            echo "::error::Missing packages/changelog/content/desktop/$VERSION.md"
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "publish=$PUBLISH" >> "$GITHUB_OUTPUT"
+
+  windows:
+    name: Windows installer
+    needs: prepare
+    runs-on: windows-latest
+    timeout-minutes: 150
+    env:
+      APP_VERSION: ${{ needs.prepare.outputs.version }}
+      TARGET: x86_64-pc-windows-msvc
+      BUNDLE_DIR: apps/desktop-gpui/target/packaging.noindex/x86_64-pc-windows-msvc/release/bundle
+      CLI_SIDECAR: apps/desktop-gpui/packaging/resources/cli/dhrubonote-cli-x86_64-pc-windows-msvc.exe
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install NSIS
+        shell: pwsh
+        run: |
+          choco install nsis --no-progress -y
+          $makensis = @("C:\Program Files (x86)\NSIS\makensis.exe", "C:\Program Files\NSIS\makensis.exe") |
+            Where-Object { Test-Path $_ } | Select-Object -First 1
+          if (-not $makensis) { throw "NSIS installed but makensis.exe was not found" }
+          "MAKENSIS=$makensis" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - name: Rust toolchains
+        shell: bash
+        run: |
+          rustup show
+          (cd apps/desktop-gpui && rustup show && rustup target add "$TARGET")
+      - name: Build bundled CLI
+        shell: bash
+        run: |
+          cargo build --locked --release -p dhrubonote-cli --target "$TARGET"
+          mkdir -p "$(dirname "$CLI_SIDECAR")"
+          cp "target/$TARGET/release/dhrubonote.exe" "$CLI_SIDECAR"
+      - name: Build desktop app
+        shell: bash
+        working-directory: apps/desktop-gpui
+        env:
+          DHRUBONOTE_CHANNEL: stable
+          VITE_APP_VERSION: ${{ needs.prepare.outputs.version }}
+          CARGO_PROFILE_RELEASE_DEBUG: line-tables-only
+        run: cargo build --locked --release --target "$TARGET"
+      # The updater reads this marker to know it was installed by NSIS.
+      - name: Stamp NSIS bundle marker
+        shell: bash
+        run: |
+          python -c '
+          from pathlib import Path
+          import sys
+          path = Path(sys.argv[1])
+          data = path.read_bytes()
+          old, new = b"__TAURI_BUNDLE_TYPE_VAR_UNK", b"__TAURI_BUNDLE_TYPE_VAR_NSS"
+          count = data.count(old)
+          if count != 1:
+              raise SystemExit(f"Expected 1 bundle-type marker in {path}, found {count}")
+          path.write_bytes(data.replace(old, new, 1))
+          ' "apps/desktop-gpui/target/$TARGET/release/desktop-gpui.exe"
+      - name: Build installer
+        shell: bash
+        run: |
+          python apps/desktop-gpui/packaging/bundle.py bundle \
+            --channel "$RELEASE_CHANNEL" --target "$TARGET" --version "$APP_VERSION" \
+            --binary "apps/desktop-gpui/target/$TARGET/release/desktop-gpui.exe" \
+            --bundles nsis --no-sign
+      - id: installer
+        shell: pwsh
+        run: |
+          $installers = @(Get-ChildItem "$env:BUNDLE_DIR/nsis" -Filter "*-setup.exe")
+          if ($installers.Count -ne 1) { throw "Expected one NSIS installer, found $($installers.Count)" }
+          "path=$($installers[0].FullName)" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+      - name: Sign update package
+        shell: pwsh
+        env:
+          INSTALLER_PATH: ${{ steps.installer.outputs.path }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          if (-not $env:TAURI_SIGNING_PRIVATE_KEY) { throw "Repository secret TAURI_SIGNING_PRIVATE_KEY is missing" }
+          $signaturePath = "$env:INSTALLER_PATH.sig"
+          cargo run --locked -p updater-core --bin sign-updater-artifact -- $env:INSTALLER_PATH
+          if ($LASTEXITCODE -ne 0 -or -not (Test-Path $signaturePath)) { throw "Could not sign the Windows update package" }
+          cargo run --locked -p updater-core --bin verify-updater-signature -- `
+            $env:INSTALLER_PATH $signaturePath apps/desktop-gpui/packaging/config/desktop.conf.json
+          if ($LASTEXITCODE -ne 0) { throw "Windows update signature verification failed" }
+      - name: Verify installer contents
+        shell: bash
+        run: |
+          python apps/desktop-gpui/packaging/bundle.py verify \
+            --channel "$RELEASE_CHANNEL" --target "$TARGET" --version "$APP_VERSION" \
+            --bundles nsis --no-sign "$BUNDLE_DIR"
+      - name: Silent install smoke test
+        shell: pwsh
+        env:
+          INSTALLER_PATH: ${{ steps.installer.outputs.path }}
+        run: |
+          $root = Join-Path $env:RUNNER_TEMP "dhrubonote-install"
+          $p = Start-Process -FilePath $env:INSTALLER_PATH -ArgumentList @("/S", "/D=$root") -PassThru
+          if (-not $p.WaitForExit(180000)) { $p.Kill(); throw "Installation timed out" }
+          if ($p.ExitCode -ne 0) { throw "Installer exited with $($p.ExitCode)" }
+          if (-not (Test-Path (Join-Path $root "dhrubonote.exe"))) { throw "dhrubonote.exe was not installed" }
+          Write-Host "Installed files:"; Get-ChildItem $root | Select-Object -ExpandProperty Name
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dhrubonote-windows
+          path: |
+            ${{ env.BUNDLE_DIR }}/nsis/*-setup.exe
+            ${{ env.BUNDLE_DIR }}/nsis/*-setup.exe.sig
+          if-no-files-found: error
+          retention-days: 14
+
+  macos:
+    name: macOS disk image (${{ matrix.arch }})
+    needs: prepare
+    runs-on: macos-26
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: aarch64-apple-darwin
+            arch: aarch64
+          - target: x86_64-apple-darwin
+            arch: x86_64
+    env:
+      APP_VERSION: ${{ needs.prepare.outputs.version }}
+      TARGET: ${{ matrix.target }}
+      BUNDLE_DIR: apps/desktop-gpui/target/packaging.noindex/${{ matrix.target }}/release/bundle
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Metal toolchain
+        run: xcodebuild -downloadComponent MetalToolchain || true
+      - name: Rust toolchains
+        run: |
+          rustup show && rustup target add "$TARGET"
+          (cd apps/desktop-gpui && rustup show && rustup target add "$TARGET")
+      - run: echo "SDKROOT=$(xcrun --sdk macosx --show-sdk-path)" >> "$GITHUB_ENV"
+      - name: Build bundled CLI and browser helper
+        run: TARGET_TRIPLE="$TARGET" cargo xtask prepare-binaries
+      # No Apple Developer ID yet: ad-hoc signatures let the app run after right-click → Open.
+      - name: Ad-hoc sign sync extension
+        run: codesign --force --sign - "crates/cloudsync/vendor/cloudsync/macos/${{ matrix.arch }}/cloudsync.dylib"
+      - name: Build desktop app
+        working-directory: apps/desktop-gpui
+        env:
+          DHRUBONOTE_CHANNEL: stable
+          VITE_APP_VERSION: ${{ needs.prepare.outputs.version }}
+          CARGO_PROFILE_RELEASE_DEBUG: line-tables-only
+        run: cargo build --locked --release --target "$TARGET"
+      - name: Build app and disk image
+        env:
+          CI: false
+          APPLE_SIGNING_IDENTITY: "-"
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: |
+          if [[ -z "$TAURI_SIGNING_PRIVATE_KEY" ]]; then
+            echo "::error::Repository secret TAURI_SIGNING_PRIVATE_KEY is missing"
+            exit 1
+          fi
+          python3 apps/desktop-gpui/packaging/bundle.py bundle \
+            --channel "$RELEASE_CHANNEL" --target "$TARGET" --version "$APP_VERSION" \
+            --binary "apps/desktop-gpui/target/$TARGET/release/desktop-gpui" \
+            --bundles app,dmg
+      - name: Verify app bundle
+        run: |
+          python3 apps/desktop-gpui/packaging/bundle.py verify \
+            --channel "$RELEASE_CHANNEL" --target "$TARGET" --version "$APP_VERSION" \
+            --bundles app,dmg "$BUNDLE_DIR"
+          shopt -s nullglob
+          artifacts=("$BUNDLE_DIR"/macos/*.app.tar.gz)
+          cargo run --locked -p updater-core --bin verify-updater-signature -- \
+            "${artifacts[0]}" "${artifacts[0]}.sig" apps/desktop-gpui/packaging/config/desktop.conf.json
+      - name: Name artifacts by architecture
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          cp "$BUNDLE_DIR"/dmg/*.dmg dist/
+          cp "$BUNDLE_DIR"/macos/DhruboNote.app.tar.gz "dist/DhruboNote_${APP_VERSION}_${{ matrix.arch }}.app.tar.gz"
+          cp "$BUNDLE_DIR"/macos/DhruboNote.app.tar.gz.sig "dist/DhruboNote_${APP_VERSION}_${{ matrix.arch }}.app.tar.gz.sig"
+          ls -la dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dhrubonote-macos-${{ matrix.arch }}
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    name: Publish GitHub Release
+    needs: [prepare, windows, macos]
+    if: ${{ needs.prepare.outputs.publish == 'true' }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.prepare.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: Write update manifest (latest.json)
+        env:
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, pathlib, datetime
+          v, repo = os.environ["VERSION"], os.environ["REPO"]
+          a = pathlib.Path("artifacts")
+          base = f"https://github.com/{repo}/releases/download/v{v}/"
+          def entry(name):
+              sig = (a / f"{name}.sig").read_text().strip()
+              return {"url": base + name, "signature": sig}
+          notes = pathlib.Path(f"packages/changelog/content/desktop/{v}.md").read_text()
+          body = notes.split("---", 2)[-1].strip()
+          manifest = {
+              "version": v,
+              "notes": body,
+              "pub_date": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "platforms": {
+                  "windows-x86_64-nsis": entry(f"DhruboNote_{v}_x64-setup.exe"),
+                  "darwin-aarch64": entry(f"DhruboNote_{v}_aarch64.app.tar.gz"),
+                  "darwin-x86_64": entry(f"DhruboNote_{v}_x86_64.app.tar.gz"),
+              },
+          }
+          (a / "latest.json").write_text(json.dumps(manifest, indent=2))
+          pathlib.Path("release-notes.md").write_text(body + "\n\n**Install:** Windows → `DhruboNote_" + v + "_x64-setup.exe` · Mac (Apple Silicon) → `DhruboNote_" + v + "_aarch64.dmg` · Mac (Intel) → `DhruboNote_" + v + "_x64.dmg`.\n\nThese builds are not code-signed yet. Windows: SmartScreen → More info → Run anyway. macOS: right-click the app → Open the first time.\n")
+          EOF
+          ls -la artifacts
+          cat artifacts/latest.json
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh release create "v$VERSION" artifacts/* \
+            --repo "$REPO" \
+            --title "DhruboNote $VERSION" \
+            --notes-file release-notes.md \
+            --verify-tag

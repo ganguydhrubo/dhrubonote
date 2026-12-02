@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86532F"/><stop offset="1" stop-color="#4E2C16"/></linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.10"/><stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#FFD27A" stop-opacity="0.55"/><stop offset="1" stop-color="#FFD27A" stop-opacity="0"/></radialGradient>
+    <clipPath id="body"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath>
+  </defs>
+  <g clip-path="url(#body)">
+    <rect x="100" y="100" width="824" height="824" fill="url(#bg)"/>
+    <path d="M100 170 C 340 130, 620 220, 924 160" stroke="#2E1709" stroke-width="6" fill="none" opacity="0.18"/>
+    <path d="M100 254 C 340 214, 620 304, 924 244" stroke="#2E1709" stroke-width="6" fill="none" opacity="0.18"/>
+    <path d="M100 338 C 340 298, 620 388, 924 328" stroke="#2E1709" stroke-width="6" fill="none" opacity="0.18"/>
+    <path d="M100 422 C 340 382, 620 472, 924 412" stroke="#2E1709" stroke-width="6" fill="none" opacity="0.18"/>
+    <path d="M100 506 C 340 466, 620 556, 924 496" stroke="#2E1709" stroke-width="6" fill="none" opacity="0.18"/>
+    <path d="M100 590 C 340 550, 620 640, 924 580" stroke="#2E1709" stroke-width="6" fill="none" opacity="0.18"/>
+    <path d="M100 674 C 340 634, 620 724, 924 664" stroke="#2E1709" stroke-width="6" fill="none" opacity="0.18"/>
+    <path d="M100 758 C 340 718, 620 808, 924 748" stroke="#2E1709" stroke-width="6" fill="none" opacity="0.18"/>
+    <path d="M100 842 C 340 802, 620 892, 924 832" stroke="#2E1709" stroke-width="6" fill="none" opacity="0.18"/>
+    <rect x="100" y="100" width="824" height="824" fill="url(#sheen)"/>
+  </g>
+  <g transform="translate(512 512) scale(1) translate(-512 -512)">
+    
+    <path d="M326 292 V732 M326 292 H478 A220 220 0 0 1 478 732 H326" fill="none" stroke="#F3E3C8" stroke-width="72" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="512" cy="512" r="96" fill="url(#glow)"/>
+    <path d="M512 394 Q523.8 500.2 630 512 Q523.8 523.8 512 630 Q500.2 523.8 394 512 Q500.2 500.2 512 394 Z" fill="#FFD27A"/>
+  </g>
+</svg>

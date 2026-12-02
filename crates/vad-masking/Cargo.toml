@@ -1,0 +1,15 @@
+[package]
+name = "vad-masking"
+version = "0.1.0"
+edition = "2024"
+
+[dev-dependencies]
+dhrn-audacity = { workspace = true }
+dhrn-data = { workspace = true }
+clap = { workspace = true, features = ["derive"] }
+hound = { workspace = true }
+rodio = { workspace = true }
+
+[dependencies]
+dhrn-audio-utils = { workspace = true }
+dhrn-vad = { workspace = true, features = ["earshot"] }

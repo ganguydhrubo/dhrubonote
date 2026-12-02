@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE98A"/><stop offset="1" stop-color="#F5D244"/></linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.10"/><stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#D9480F" stop-opacity="0.55"/><stop offset="1" stop-color="#D9480F" stop-opacity="0"/></radialGradient>
+    <clipPath id="body"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath>
+  </defs>
+  <g clip-path="url(#body)">
+    <rect x="100" y="100" width="824" height="824" fill="url(#bg)"/>
+    <path d="M100 230 H924" stroke="#C9A92A" stroke-width="5" opacity="0.5"/>
+    <path d="M100 306 H924" stroke="#C9A92A" stroke-width="5" opacity="0.5"/>
+    <path d="M100 382 H924" stroke="#C9A92A" stroke-width="5" opacity="0.5"/>
+    <path d="M100 458 H924" stroke="#C9A92A" stroke-width="5" opacity="0.5"/>
+    <path d="M100 534 H924" stroke="#C9A92A" stroke-width="5" opacity="0.5"/>
+    <path d="M100 610 H924" stroke="#C9A92A" stroke-width="5" opacity="0.5"/>
+    <path d="M100 686 H924" stroke="#C9A92A" stroke-width="5" opacity="0.5"/>
+    <path d="M100 762 H924" stroke="#C9A92A" stroke-width="5" opacity="0.5"/>
+    <path d="M100 838 H924" stroke="#C9A92A" stroke-width="5" opacity="0.5"/>
+    <path d="M232 100 V924" stroke="#E2574C" stroke-width="5" opacity="0.55"/>
+    <rect x="100" y="100" width="824" height="824" fill="url(#sheen)"/>
+  </g>
+  <g transform="translate(512 512) scale(1) translate(-512 -512)">
+    
+    <path d="M326 292 V732 M326 292 H478 A220 220 0 0 1 478 732 H326" fill="none" stroke="#2B2B2B" stroke-width="72" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="512" cy="512" r="96" fill="url(#glow)"/>
+    <path d="M512 394 Q523.8 500.2 630 512 Q523.8 523.8 512 630 Q500.2 523.8 394 512 Q500.2 500.2 512 394 Z" fill="#D9480F"/>
+  </g>
+</svg>

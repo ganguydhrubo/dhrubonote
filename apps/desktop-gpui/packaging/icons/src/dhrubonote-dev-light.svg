@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F74D6"/><stop offset="1" stop-color="#123F8C"/></linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.10"/><stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+    <radialGradient id="glow"><stop offset="0" stop-color="#BFE3FF" stop-opacity="0.55"/><stop offset="1" stop-color="#BFE3FF" stop-opacity="0"/></radialGradient>
+    <clipPath id="body"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath>
+  </defs>
+  <g clip-path="url(#body)">
+    <rect x="100" y="100" width="824" height="824" fill="url(#bg)"/>
+    <path d="M164 100 V924 M100 164 H924" stroke="#FFFFFF" stroke-width="3" opacity="0.14"/>
+    <path d="M228 100 V924 M100 228 H924" stroke="#FFFFFF" stroke-width="3" opacity="0.14"/>
+    <path d="M292 100 V924 M100 292 H924" stroke="#FFFFFF" stroke-width="3" opacity="0.14"/>
+    <path d="M356 100 V924 M100 356 H924" stroke="#FFFFFF" stroke-width="3" opacity="0.14"/>
+    <path d="M420 100 V924 M100 420 H924" stroke="#FFFFFF" stroke-width="3" opacity="0.14"/>
+    <path d="M484 100 V924 M100 484 H924" stroke="#FFFFFF" stroke-width="3" opacity="0.14"/>
+    <path d="M548 100 V924 M100 548 H924" stroke="#FFFFFF" stroke-width="3" opacity="0.14"/>
+    <path d="M612 100 V924 M100 612 H924" stroke="#FFFFFF" stroke-width="3" opacity="0.14"/>
+    <path d="M676 100 V924 M100 676 H924" stroke="#FFFFFF" stroke-width="3" opacity="0.14"/>
+    <path d="M740 100 V924 M100 740 H924" stroke="#FFFFFF" stroke-width="3" opacity="0.14"/>
+    <path d="M804 100 V924 M100 804 H924" stroke="#FFFFFF" stroke-width="3" opacity="0.14"/>
+    <path d="M868 100 V924 M100 868 H924" stroke="#FFFFFF" stroke-width="3" opacity="0.14"/>
+    <rect x="100" y="100" width="824" height="824" fill="url(#sheen)"/>
+  </g>
+  <g transform="translate(512 512) scale(1) translate(-512 -512)">
+    
+    <path d="M326 292 V732 M326 292 H478 A220 220 0 0 1 478 732 H326" fill="none" stroke="#FFFFFF" stroke-width="72" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="512" cy="512" r="96" fill="url(#glow)"/>
+    <path d="M512 394 Q523.8 500.2 630 512 Q523.8 523.8 512 630 Q500.2 523.8 394 512 Q500.2 500.2 512 394 Z" fill="#BFE3FF"/>
+  </g>
+</svg>

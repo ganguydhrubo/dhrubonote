@@ -1,0 +1,59 @@
+---
+title: "Connect a calendar"
+description: "Bring upcoming meetings from Apple Calendar into DhruboNote and start them from one place."
+---
+
+Open **Calendar** in the sidebar, add Apple Calendar, and enable the calendars you want DhruboNote to show. Connected events appear in the calendar and timeline.
+
+DhruboNote uses calendar events for titles, times, participants, reminders, and meeting links. It does not add a bot to your calls, and it does not create, edit, or delete calendar events.
+
+<Note>
+  Calendar integration is available on macOS through Apple Calendar only. DhruboNote does not connect directly to Google Calendar or Outlook. To see those events, add the Google or Microsoft account to the macOS Calendar app first; Apple Calendar then shares those events with DhruboNote. On Windows, create a note and click **Record** to start a meeting.
+</Note>
+
+## Apple Calendar
+
+1. Choose **Apple Calendar**.
+2. Allow Calendar access when macOS asks.
+3. Enable the calendars you want to see.
+
+If access was denied, open **Settings → Permissions** in DhruboNote. Use **Open** beside Calendar to change the macOS permission.
+
+## Use calendar reminders
+
+A reminder for an event with a meeting link offers **Join & record**. This opens the meeting and starts listening. Use the arrow beside that action and choose **Open meeting** to join without starting a recording.
+
+For an event without a meeting link, the reminder offers **Start recording**. Keep DhruboNote running and allow microphone and system-audio access before recording.
+
+## File meeting notes into folders
+
+Open a calendar event and choose **Add to folder** to file its note. After filing a recurring meeting, choose **Auto-add** to put future meeting notes in the same folder. Open the event's folder menu to choose **Change auto-add folder** or **Stop auto-add**. Moving one meeting's note does not change the rule for future meetings. These folder rules stay on the device where you set them.
+
+## Manage or delete calendar data
+
+To control which calendars appear in DhruboNote, open **Calendar**, expand the provider, and turn individual calendars on or off.
+
+To disconnect Apple Calendar:
+
+1. Open **Calendar**.
+2. Hover over or right-click **Apple Calendar**.
+3. Open **•••** and choose **Disconnect**.
+
+This resets DhruboNote's macOS Calendar access and removes Apple Calendar events from active views. Your notes remain.
+
+To permanently remove calendar-derived data retained on a Mac, you currently need to remove all local DhruboNote app data from that Mac:
+
+<Warning>
+  This deletes DhruboNote's entire local database on that Mac, not just calendar data — including notes, memos, summaries, and settings that have not been exported. Export anything you want to keep first. If you need help identifying the correct folder, ask in [GitHub Discussions](https://github.com/ganguydhrubo/dhrubonote/discussions) before deleting anything.
+</Warning>
+
+1. Export anything you want to keep, then quit DhruboNote.
+2. In Finder, choose **Go → Go to Folder**.
+3. Move any of these folders that exist to Trash:
+   - `~/Library/Application Support/dhrubonote`
+   - `~/Library/Application Support/com.dhrubo.dhrubonote.stable`
+4. Empty Trash before reopening DhruboNote.
+
+This removes DhruboNote's local database and settings on that Mac, including cached calendar data and event context stored with local records. It can also remove other DhruboNote data stored in those folders. It does not delete files you exported.
+
+If events are missing, refresh the calendar list, confirm the calendar is enabled in DhruboNote and in the macOS Calendar app, and check **Settings → Permissions → Calendar**.

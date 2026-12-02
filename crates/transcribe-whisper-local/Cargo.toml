@@ -1,0 +1,50 @@
+[package]
+name = "transcribe-whisper-local"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+default = []
+coreml = ["dhrn-whisper-local/coreml"]
+directml = ["dhrn-pyannote-local/directml"]
+cuda = ["dhrn-whisper-local/cuda"]
+hipblas = ["dhrn-whisper-local/hipblas"]
+openblas = ["dhrn-whisper-local/openblas"]
+metal = ["dhrn-whisper-local/metal"]
+vulkan = ["dhrn-whisper-local/vulkan"]
+openmp = ["dhrn-whisper-local/openmp"]
+[dev-dependencies]
+dhrn-data = { workspace = true }
+bytes = { workspace = true }
+dirs = { workspace = true }
+futures-util = { workspace = true }
+owhisper-client = { workspace = true }
+reqwest = { workspace = true, features = ["json", "stream"] }
+tokio-tungstenite = { workspace = true }
+
+[dependencies]
+dhrn-audio-chunking = { workspace = true }
+dhrn-audio-interface = { workspace = true }
+dhrn-audio-utils = { workspace = true }
+dhrn-model-manager = { workspace = true, features = ["whisper-local"] }
+dhrn-pyannote-local = { workspace = true }
+dhrn-transcribe-core = { workspace = true }
+dhrn-whisper = { workspace = true }
+dhrn-whisper-local = { workspace = true }
+dhrn-ws-utils = { workspace = true }
+owhisper-interface = { workspace = true }
+
+bytes = { workspace = true }
+serde_html_form = { workspace = true }
+serde_json = { workspace = true }
+tempfile = { workspace = true }
+thiserror = { workspace = true }
+
+axum = { workspace = true, features = ["ws"] }
+futures-util = { workspace = true }
+hound = { workspace = true }
+tokio = { workspace = true, features = ["fs", "io-util"] }
+tower = { workspace = true }
+tracing = { workspace = true }
+
+rodio = { workspace = true }

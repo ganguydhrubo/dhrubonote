@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "dhrubonote": {
+      "type": "http",
+      "url": "https://api.dhrubonote.invalid/mcp"
+    }
+  }
+}

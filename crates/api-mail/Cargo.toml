@@ -1,0 +1,16 @@
+[package]
+name = "api-mail"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+dhrn-api-auth = { workspace = true }
+dhrn-api-error = { workspace = true }
+dhrn-api-nango = { workspace = true }
+dhrn-google-mail = { workspace = true, features = ["utoipa"] }
+
+axum = { workspace = true }
+utoipa = { workspace = true }
+
+serde = { workspace = true, features = ["derive"] }
+thiserror = { workspace = true }

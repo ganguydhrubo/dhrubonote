@@ -1,0 +1,51 @@
+[package]
+name = "listener-core"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+default = []
+specta = ["dep:specta"]
+
+[dependencies]
+dhrn-audio = { workspace = true }
+dhrn-audio-device = { workspace = true }
+dhrn-audio-utils = { workspace = true }
+dhrn-device-monitor = { workspace = true }
+dhrn-host = { workspace = true }
+dhrn-language = { workspace = true }
+dhrn-storage = { workspace = true }
+dhrn-supervisor = { workspace = true }
+dhrn-transcribe-soniqo = { workspace = true }
+dhrn-transcribe-speechanalyzer = { workspace = true }
+dhrn-transcript = { workspace = true }
+dhrn-vad-masking = { workspace = true }
+
+owhisper-client = { workspace = true, features = ["local"] }
+owhisper-interface = { workspace = true }
+
+dhrn-mp3 = { workspace = true }
+hound = { workspace = true }
+
+ractor = { workspace = true, features = ["async-trait"] }
+
+bytes = { workspace = true }
+futures-util = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+specta = { workspace = true, optional = true }
+sysinfo = { workspace = true }
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "signal"] }
+tokio-stream = { workspace = true }
+tokio-util = { workspace = true }
+tracing = { workspace = true }
+uuid = { workspace = true }
+
+sentry = { workspace = true }
+
+[dev-dependencies]
+dhrn-data = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["test-util"] }
+tokio-tungstenite = { workspace = true }
+tracing-subscriber = { workspace = true }

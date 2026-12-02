@@ -1,0 +1,73 @@
+---
+title: "CLI for agents"
+description: "Use structured DhruboNote CLI output as an agent-friendly MCP fallback."
+---
+
+Use the global `--json` flag whenever an agent consumes CLI output.
+
+A successful response contains `schema_version`, `command`, `data`, and optional `pagination`. Read results from `data`. Follow `pagination.next_offset` only when you need another page.
+
+Meeting reads use the local database on your computer. DhruboNote has no hosted cloud, so leave `--source` at its default, `local`.
+
+## Resolve meeting context
+
+```bash
+dhrubonote --json meetings list --query "weekly planning" --limit 10
+dhrubonote --json meetings get MEETING_ID
+```
+
+Search is case-insensitive across meeting titles and IDs. If several meetings match, ask the user to choose one.
+
+## Read the smallest useful surface
+
+```bash
+dhrubonote --json meetings note MEETING_ID --kind note
+dhrubonote --json meetings note MEETING_ID --kind summary
+dhrubonote --json meetings history MEETING_ID --limit 10 --offset 0
+```
+
+Use `meetings get` when participants or action items matter. Use `meetings note` when note content alone is enough.
+
+## Stage an edit
+
+```bash
+dhrubonote --json proposals create --meeting MEETING_ID --kind summary --content "Replacement markdown"
+dhrubonote --json proposals list --meeting MEETING_ID
+dhrubonote --json proposals show PROPOSAL_ID
+dhrubonote --json proposals decline PROPOSAL_ID
+```
+
+<Note>
+  The create command returns a pending proposal. Do not claim the meeting changed. Open the meeting in the desktop app to apply it, or decline it from the CLI or desktop app. Only pending proposals can be declined.
+</Note>
+
+## Transcripts
+
+```bash
+dhrubonote --json meetings transcript MEETING_ID --limit 200 --offset 0
+```
+
+Transcript limits are measured in words. A page defaults to 200 words and caps at 500. Stop paging once you have enough evidence.
+
+## Diagnose setup
+
+```bash
+dhrubonote --json doctor
+```
+
+The report includes the CLI version, resolved database path, read-only connection status, and schema readiness. When `ready` is false, the command still prints the report to standard output and exits with status 1.
+
+## Exports
+
+Only export a complete meeting when the user explicitly requests a file:
+
+```bash
+dhrubonote meetings export MEETING_ID --format markdown --output meeting.md
+dhrubonote meetings export MEETING_ID --format json --output meeting.json
+```
+
+<Warning>
+  Export refuses to replace an existing file. Use `--force` only after the user explicitly approves overwriting that exact path.
+</Warning>
+
+See the [CLI reference](/reference/cli) for every option.

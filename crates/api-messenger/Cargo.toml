@@ -1,0 +1,14 @@
+[package]
+name = "api-messenger"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+dhrn-api-error = { workspace = true }
+dhrn-api-nango = { workspace = true }
+dhrn-slack-web = { workspace = true }
+
+axum = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+thiserror = { workspace = true }
+utoipa = { workspace = true }

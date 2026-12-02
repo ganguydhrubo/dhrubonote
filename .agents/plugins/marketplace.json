@@ -1,0 +1,20 @@
+{
+  "name": "ganguydhrubo",
+  "interface": {
+    "displayName": "Dhrubo"
+  },
+  "plugins": [
+    {
+      "name": "dhrubonote",
+      "source": {
+        "source": "local",
+        "path": "./agent-plugins/dhrubonote"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

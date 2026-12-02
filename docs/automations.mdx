@@ -1,0 +1,50 @@
+---
+title: "Automate meeting follow-up"
+description: "Export every meeting as Markdown automatically when it ends."
+---
+
+Automations run repeatable work on your computer when a meeting ends. They are included free in DhruboNote.
+
+## Use a starter
+
+Open **Automations** and choose **Export every meeting as Markdown** from the sidebar. It writes the memo, summary, and transcript to a local file.
+
+1. Select the starter.
+2. Choose the local export folder.
+3. Review the trigger, source content, and result preview.
+4. Click **Save & enable**.
+
+An enabled starter runs after a meeting ends and the content it needs is ready. Disable it when you want to keep the setup without running it.
+
+<Note>
+  DhruboNote has no hosted integration service, so it does not connect to Slack, Notion, Linear, Google Drive, or CRMs. To send meeting events to your own tools, use [webhooks](/reference/webhooks) or the local [CLI and MCP server](/agents/overview).
+</Note>
+
+## Check whether it ran
+
+The automation detail shows whether it is enabled and the result of its last run. A failed run includes a short error. Confirm that the chosen folder still exists and is writable.
+
+## Choose Markdown export content
+
+In a Markdown export action, choose any combination of **Memo**, **Summary**, **Transcript**, and **Collect action items**. Keep at least one section selected.
+
+Leave **Filename** blank to use the meeting date and title, or enter a pattern such as `{date} {title}.md`. **Include meeting ID** adds a short ID suffix to distinguish similarly named meetings. DhruboNote refuses to overwrite a file belonging to a different meeting or an unrelated file; choose another name if an export reports a collision.
+
+These options belong to desktop Automations. CLI `meetings export` still exports a complete meeting and uses the output path you provide; it does not accept these automation settings.
+
+## Build a custom workflow
+
+Click **+** in the Automations sidebar to start a workflow:
+
+1. Choose when it should run: after the meeting summary is ready, or after the meeting ends.
+2. Add a Markdown export action.
+3. Configure the destination folder.
+4. Click **Save & enable**.
+
+Enabled custom workflows run automatically, the same way starters do. Chat on the right can still help you refine the workflow; it is not required to make the automation run.
+
+DhruboNote must be open to run a workflow. Automations do not backfill older notes or queue work while the app is closed.
+
+<Warning>
+  Automations write meeting content to the folder you configure. Use only folders that should receive that content, and be careful with folders that another app syncs elsewhere.
+</Warning>

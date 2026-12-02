@@ -1,0 +1,30 @@
+{
+  "productName": "DhruboNote",
+  "mainBinaryName": "dhrubonote",
+  "identifier": "com.dhrubo.dhrubonote.stable",
+  "bundle": {
+    "icon": [
+      "icons/stable/32x32.png",
+      "icons/stable/128x128.png",
+      "icons/stable/128x128@2x.png",
+      "icons/stable/icon.icns",
+      "icons/stable/icon.ico"
+    ],
+    "macOS": {
+      "files": {
+        "Resources/AppIcon.icns": "resources/stable/AppIcon.icns"
+      }
+    }
+  },
+  "deepLink": {
+    "schemes": [
+      "dhrubonote"
+    ]
+  },
+  "updater": {
+    "active": true,
+    "endpoints": [
+      "https://github.com/ganguydhrubo/dhrubonote/releases/latest/download/latest.json"
+    ]
+  }
+}

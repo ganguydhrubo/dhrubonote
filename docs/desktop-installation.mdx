@@ -1,0 +1,48 @@
+---
+title: "Install the desktop app"
+description: "Choose the right DhruboNote build for Windows or macOS."
+---
+
+[Download DhruboNote](https://github.com/ganguydhrubo/dhrubonote/releases/latest) from GitHub Releases to get the latest stable desktop release. Each release includes every supported platform.
+
+## Choose the right build
+
+| Platform | Build | Notes |
+| --- | --- | --- |
+| Windows | Windows x64 installer (`.exe`) | NSIS installer for 64-bit Windows 10 and 11. |
+| macOS | Apple Silicon DMG | For Macs with an M-series chip. Requires macOS 15 or later. |
+| macOS | Intel DMG | For Intel-based Macs. Requires macOS 15 or later. |
+
+On a Mac, open **Apple menu → About This Mac** if you do not know whether it uses an Apple or Intel chip.
+
+DhruboNote is available for Windows and macOS only. There is no Linux, mobile, or web version.
+
+<Note>
+  DhruboNote builds are not code-signed. Windows and macOS show a warning the first time you open the app. The steps below explain how to continue.
+</Note>
+
+## Windows
+
+1. Download the **Windows x64** `.exe` installer from the [latest release](https://github.com/ganguydhrubo/dhrubonote/releases/latest).
+2. Run the installer. If Microsoft Defender SmartScreen shows **Windows protected your PC**, select **More info → Run anyway**.
+3. Follow the installer, then open DhruboNote and complete setup.
+4. Allow microphone and system-audio access when prompted.
+
+## macOS
+
+1. Download the DMG that matches your Mac from the [latest release](https://github.com/ganguydhrubo/dhrubonote/releases/latest).
+2. Open the DMG and move DhruboNote to **Applications**.
+3. The first time, right-click (or Control-click) DhruboNote in **Applications** and choose **Open**, then confirm **Open**. If macOS still blocks it, open **System Settings → Privacy & Security** and select **Open Anyway**.
+4. Follow the setup screen. Allow microphone, system audio, and calendar access when you want to use those features.
+
+## Updates
+
+DhruboNote checks [GitHub Releases](https://github.com/ganguydhrubo/dhrubonote/releases) for new versions and offers to install them from inside the app. You can also download a newer installer from the release page at any time; your local notes are kept.
+
+## Platform differences
+
+- Apple Calendar integration is available on macOS only. DhruboNote does not connect to Google or Outlook calendars.
+- Soniqo, Apple Speech, and On-device file transcription require Apple Silicon. Apple Speech also appears only when a compatible Mac running macOS 26 reports the required system assets. On Windows and Intel Macs, there is no on-device transcription model yet; configure a supported transcription provider with your own key. See [how to use on-device models](/help#use-on-device-models) and [local models for hour-long calls](/help#local-model-hour-long-calls).
+- Include your operating system and DhruboNote version when you [report a platform-specific problem](https://github.com/ganguydhrubo/dhrubonote/issues).
+
+When installation is complete, continue to [Your first meeting](/quickstart). If the app does not open or cannot capture audio, see [Troubleshooting](/troubleshooting).

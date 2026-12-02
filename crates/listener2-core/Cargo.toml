@@ -1,0 +1,51 @@
+[package]
+name = "listener2-core"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+default = []
+directml = ["dhrn-pyannote-local/directml", "dhrn-embedding/directml"]
+specta = ["dep:specta"]
+
+[dependencies]
+dhrn-audio-chunking = { workspace = true }
+dhrn-audio-utils = { workspace = true }
+dhrn-embedding = { workspace = true }
+dhrn-host = { workspace = true }
+dhrn-language = { workspace = true }
+dhrn-mp3 = { workspace = true }
+dhrn-pyannote-local = { workspace = true }
+dhrn-transcribe-core = { workspace = true }
+dhrn-transcribe-soniqo = { workspace = true }
+dhrn-transcribe-speechanalyzer = { workspace = true }
+dhrn-user-error = { workspace = true }
+dhrn-voiceprint = { workspace = true }
+
+hound = { workspace = true }
+
+owhisper-client = { workspace = true, features = ["local"] }
+owhisper-interface = { workspace = true }
+
+serde = { workspace = true }
+serde_json = { workspace = true }
+specta = { workspace = true, optional = true }
+strum = { workspace = true, features = ["derive"] }
+tempfile = { workspace = true }
+thiserror = { workspace = true }
+
+ractor = { workspace = true, features = ["async-trait"] }
+
+async-stream = { workspace = true }
+futures-util = { workspace = true }
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "time"] }
+tracing = { workspace = true }
+
+aspasia = "0.2.1"
+
+[dev-dependencies]
+dhrn-data = { workspace = true }
+axum = { workspace = true }
+reqwest-middleware = { workspace = true }
+rodio = { workspace = true }
+tokio = { workspace = true, features = ["net", "test-util", "time"] }

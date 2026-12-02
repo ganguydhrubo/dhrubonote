@@ -1,0 +1,23 @@
+{
+  "name": "@dhrn/pricing",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./trial": "./src/trial.ts",
+    "./ui": "./src/plan-feature-list.tsx"
+  },
+  "dependencies": {
+    "@dhrn/ui": "workspace:^",
+    "@dhrn/utils": "workspace:^"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.14"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}

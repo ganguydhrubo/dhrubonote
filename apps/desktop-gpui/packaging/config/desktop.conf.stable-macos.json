@@ -1,0 +1,7 @@
+{
+  "updater": {
+    "endpoints": [
+      "https://github.com/ganguydhrubo/dhrubonote/releases/latest/download/latest.json"
+    ]
+  }
+}

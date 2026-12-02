@@ -1,0 +1,39 @@
+[package]
+name = "api-subscription"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+dhrn-analytics = { workspace = true }
+dhrn-api-auth = { workspace = true }
+dhrn-api-env = { workspace = true }
+dhrn-api-error = { workspace = true }
+dhrn-loops = { workspace = true }
+dhrn-observability = { workspace = true }
+dhrn-supabase-storage = { workspace = true }
+
+utoipa = { workspace = true }
+
+axum = { workspace = true }
+reqwest = { workspace = true, features = ["json", "stream"] }
+tokio = { workspace = true }
+tokio-util = { workspace = true }
+tracing = { workspace = true }
+
+chrono = { workspace = true }
+futures-util = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+urlencoding = { workspace = true }
+uuid = { workspace = true }
+
+backon = { workspace = true }
+
+async-stripe = { workspace = true }
+async-stripe-billing = { workspace = true, features = ["subscription"] }
+async-stripe-core = { workspace = true, features = ["customer"] }
+
+[dev-dependencies]
+tower = { workspace = true }
+wiremock = { workspace = true }

@@ -1,0 +1,63 @@
+---
+title: "DhruboNote skill"
+description: "Teach a compatible agent when and how to use DhruboNote's MCP and CLI surfaces."
+---
+
+The public DhruboNote skill teaches agents a single workflow across the local MCP server and the local CLI:
+
+1. Use local MCP or `dhrubonote --json meetings list` on the computer that holds your DhruboNote database.
+2. Resolve meeting IDs from search results.
+3. Fetch meeting detail before transcript text.
+4. Keep transcript reads bounded and never access SQLite directly.
+
+## Sources
+
+- Published skill: [`docs/skill.md`](https://github.com/ganguydhrubo/dhrubonote/blob/main/docs/skill.md)
+- Repository package: [`skills/dhrubonote`](https://github.com/ganguydhrubo/dhrubonote/tree/main/skills/dhrubonote)
+- Agent plugin: [`agent-plugins/dhrubonote`](https://github.com/ganguydhrubo/dhrubonote/tree/main/agent-plugins/dhrubonote)
+
+The published file is self-contained. The repository package adds references for setup, CLI commands, MCP tools, and errors.
+
+## Install the plugin
+
+The `DhruboNote` plugin bundles the skill. [Install the DhruboNote CLI](/installation) for local access; no account is needed.
+
+For Claude Code:
+
+```bash
+claude plugin marketplace add ganguydhrubo/dhrubonote
+claude plugin install dhrubonote@ganguydhrubo
+```
+
+For GitHub Copilot CLI:
+
+```bash
+copilot plugin marketplace add ganguydhrubo/dhrubonote
+copilot plugin install dhrubonote@ganguydhrubo
+```
+
+For ChatGPT and Codex, add the repository source, restart the ChatGPT desktop app, then install **DhruboNote** from the DhruboNote source in the Plugins Directory:
+
+```bash
+codex plugin marketplace add ganguydhrubo/dhrubonote \
+  --sparse .agents/plugins \
+  --sparse agent-plugins/dhrubonote
+```
+
+DhruboNote has no hosted connection, so there is nothing to sign in to. The plugin works through the local CLI and MCP server on your computer.
+
+## Install in an agent
+
+Install it from the documentation site with the skills CLI:
+
+```bash
+npx skills add https://github.com/ganguydhrubo/dhrubonote/tree/main/docs
+```
+
+For a filesystem-based agent, copy the complete `skills/dhrubonote` directory into that agent's skills directory. Keep the directory name `dhrubonote` so relative reference links continue to work.
+
+<Note>
+  Agent skill locations and installer commands vary by client. Follow your agent's skill installation instructions rather than copying only `SKILL.md`.
+</Note>
+
+The contributor skills under `.agents/skills` are internal repository workflows. They are not part of the public DhruboNote skill.

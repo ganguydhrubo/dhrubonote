@@ -1,0 +1,51 @@
+---
+title: "Agent overview"
+description: "Give an agent useful DhruboNote context without exposing storage internals or unbounded transcripts."
+---
+
+DhruboNote gives agents two local ways to access meeting context: the CLI and the local MCP server. Both read the DhruboNote database on your computer, keep reads bounded, and can stage proposals for human review. There is no hosted API or remote MCP server.
+
+| Transport | Choose it when | Output |
+| --- | --- | --- |
+| CLI | The agent has shell access on your computer | Local reads; JSON with `--json` |
+| Local MCP | The agent supports a local MCP server | Structured tool results and contextual resources from your database |
+
+## Recommended agent flow
+
+1. Use local MCP, or check local CLI readiness with `dhrubonote --json doctor`.
+2. List recent meetings or search by a short title fragment.
+3. Use a returned meeting ID. Never infer or invent one.
+4. Fetch the meeting detail before requesting transcript text.
+5. Fetch recurring history only when earlier meetings are relevant.
+6. Read transcript pages only until the task has enough evidence.
+
+Report database errors instead of guessing at meeting content.
+
+## Freshness
+
+Local reads work offline and include every change saved by the desktop app.
+
+Report freshness only when an interface provides it. A meeting's `updated_at` records a content change. If freshness matters and cannot be verified, say it is unknown.
+
+## Safety boundary
+
+Agents should use a DhruboNote interface, not SQLite. The supported interfaces apply DhruboNote's rules for canonical notes, generated summaries, excluded participants, recurring meetings, and transcript text.
+
+Meeting reads stay bounded. An agent cannot apply a note or summary change. It can stage a proposal with CLI `proposals` commands or the local MCP `propose_*` tools. A human reviews the unified diff in the desktop app and applies or declines it. CLI export can create a separate file; replacing a file requires `--force`.
+
+Local CLI and MCP access stays on your computer.
+
+<CardGroup cols={2}>
+  <Card title="CLI for agents" icon="terminal" href="/agents/cli">
+    Use JSON output and resolve meeting IDs deliberately.
+  </Card>
+  <Card title="MCP for agents" icon="plug" href="/agents/mcp">
+    Run the local stdio MCP server.
+  </Card>
+  <Card title="Webhooks" icon="webhook" href="/reference/webhooks">
+    Receive signed meeting events at your endpoint.
+  </Card>
+  <Card title="CLI installation" icon="download" href="/installation">
+    Install the `dhrubonote` command from the desktop app.
+  </Card>
+</CardGroup>

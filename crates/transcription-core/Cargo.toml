@@ -1,0 +1,34 @@
+[package]
+name = "transcription-core"
+version = "0.1.0"
+edition = "2024"
+description = ""
+
+[features]
+default = []
+specta = [
+  "dhrn-listener-core/specta",
+  "dhrn-listener2-core/specta",
+]
+
+[dependencies]
+dhrn-audio = { workspace = true }
+dhrn-listener-core = { workspace = true }
+dhrn-listener2-core = { workspace = true }
+dhrn-transcript = { workspace = true }
+
+dirs = { workspace = true }
+futures-util = { workspace = true }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tokio = { workspace = true, features = ["io-util", "macros", "net", "rt", "sync", "time"] }
+tracing = { workspace = true }
+uuid = { workspace = true, features = ["v4"] }
+
+[dev-dependencies]
+dhrn-storage = { workspace = true }
+ractor = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["io-util", "macros", "net", "rt", "rt-multi-thread", "sync", "test-util", "time"] }
+tokio-tungstenite = { workspace = true }

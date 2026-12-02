@@ -1,0 +1,131 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "DhruboNote",
+  "colors": {
+    "primary": "#74540F",
+    "light": "#946F25",
+    "dark": "#5D430D"
+  },
+  "favicon": "/favicon.png",
+  "seo": {
+    "metatags": {
+      "canonical": "https://github.com/ganguydhrubo/dhrubonote/tree/main/docs"
+    }
+  },
+  "navigation": {
+    "pages": [
+      {
+        "group": "Getting started",
+        "pages": [
+          "index",
+          "desktop-installation",
+          "quickstart"
+        ]
+      },
+      {
+        "group": "Using DhruboNote",
+        "pages": [
+          "meetings",
+          "dictation",
+          "automatic-capture",
+          "import-recordings",
+          "imports",
+          "zoom",
+          "notes",
+          "chat",
+          "customize-summaries",
+          "calendar",
+          "contacts",
+          "automations",
+          "languages"
+        ]
+      },
+      {
+        "group": "AI and privacy",
+        "pages": [
+          "models-and-providers",
+          "ai-setup",
+          "offline",
+          "data-and-privacy",
+          "security"
+        ]
+      },
+      {
+        "group": "CLI and agents",
+        "pages": [
+          "installation",
+          "agents/overview",
+          "agents/cli",
+          "agents/mcp",
+          "agents/skills"
+        ]
+      },
+      {
+        "group": "Recipes",
+        "pages": [
+          "recipes/meeting-prep"
+        ]
+      },
+      {
+        "group": "Reference",
+        "pages": [
+          "reference/cli",
+          "reference/mcp",
+          "reference/webhooks",
+          "reference/errors"
+        ]
+      },
+      {
+        "group": "Help",
+        "pages": [
+          "help",
+          "troubleshooting"
+        ]
+      }
+    ],
+    "global": {
+      "anchors": [
+        {
+          "anchor": "GitHub",
+          "href": "https://github.com/ganguydhrubo/dhrubonote",
+          "icon": "github"
+        }
+      ]
+    }
+  },
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg"
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Support",
+        "href": "https://github.com/ganguydhrubo/dhrubonote/issues"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Download DhruboNote",
+      "href": "https://github.com/ganguydhrubo/dhrubonote/releases/latest"
+    }
+  },
+  "contextual": {
+    "options": [
+      "copy",
+      "view",
+      "chatgpt",
+      "claude",
+      "perplexity",
+      "mcp",
+      "cursor",
+      "vscode"
+    ]
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/ganguydhrubo/dhrubonote"
+    }
+  }
+}
