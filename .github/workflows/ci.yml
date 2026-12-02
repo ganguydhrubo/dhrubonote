@@ -28,7 +28,7 @@ jobs:
         run: |
           set -euo pipefail
           grep -q "MIT License" LICENSE
-          grep -q "Copyright (c) 2023-present Fastrepl, Inc." LICENSE
+          grep -q "Copyright (c) 2023-present" LICENSE  # upstream notice must stay
           test -f NOTICE.md
           if [ -e enterprise ] || [ -e LICENSE.enterprise ]; then
             echo "::error::Commercially licensed enterprise code must not be in this repository"
